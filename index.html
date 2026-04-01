@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black 4x4 Llantas - Inventario</title>
+    <!-- CSS Moderno -->
+    <link rel="stylesheet" href="css/style.css?v=11">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563EB">
+    <link rel="apple-touch-icon" href="black.png">
+
+    <!-- Librería AOS para Movimientos/Animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Librería SweetAlert2 para Alertas Premium -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.min.css" rel="stylesheet">
+
+    <!-- SheetJS CDN para leer Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Phosphor Icons para UI Moderna -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="sidebar" id="sidebar" data-aos="fade-right" data-aos-duration="600">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn">
+            <i class="ph-bold ph-caret-left"></i>
+        </button>
+        <div class="logo">
+            <img src="black.png" alt="Black 4x4 Logo" class="logo-img">
+            <h2>BLACK 4X4 <span class="logo-sub">LLANTAS</span></h2>
+        </div>
+        <div class="menu">
+            <a href="#" class="active"><i class="ph ph-squares-four"></i> <span>Tablero General</span></a>
+            <a href="#"><i class="ph ph-clock-counter-clockwise"></i> <span>Historial</span></a>
+            <a href="#"><i class="ph ph-gear"></i> <span>Configuración</span></a>
+        </div>
+
+        <div class="storage-info">
+            <i class="ph ph-hard-drives"></i> <span>Sistema Sincronizado</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header data-aos="fade-down" data-aos-duration="600" data-aos-delay="100">
+            <div class="header-info">
+                <h1>Control de Inventario</h1>
+                <p>Monitoreo dual de pisos en tiempo real</p>
+            </div>
+
+            <div class="header-tools">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Buscar por código, marca, medida...">
+                </div>
+
+                <div class="actions dropdown">
+                    <button class="btn-primary dropdown-toggle" id="dropdown-btn">
+                        <i class="ph ph-gear-six"></i> Herramientas <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <label for="excel-upload" class="dropdown-item">
+                            <i class="ph ph-upload-simple"></i> Cargar Excel
+                        </label>
+                        <input type="file" id="excel-upload" accept=".xlsx, .xls, .csv" hidden>
+
+                        <button id="btn-exportar" class="dropdown-item">
+                            <i class="ph ph-download-simple"></i> Descargar Excel
+                        </button>
+
+                        <div class="dropdown-divider"></div>
+
+                        <button id="btn-crear-llanta" class="dropdown-item">
+                            <i class="ph ph-plus-circle"></i> Añadir Llanta Manual
+                        </button>
+
+                        <button id="btn-vaciar-bd" class="dropdown-item text-danger">
+                            <i class="ph ph-warning-octagon"></i> Borrar Toda la Base
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="loader" class="loader hidden" data-aos="fade-in">
+            <i class="ph ph-spinner-gap spin"></i> Procesando y analizando datos con Inteligencia...
+        </div>
+
+        <!-- Dynamic Grid Container -->
+        <div class="medidas-grid" id="medidas-container">
+            <!-- Contenido inyectado por JS -->
+        </div>
+    </div>
+
+    <!-- Librerías JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+
+    <!-- Script de la App (V9 Rompe-caché) -->
+    <script src="js/app.js?v=9"></script>
+
+    <!-- Registro de Service Worker para PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(registration => {
+                    console.log('SW registrado: ', registration);
+                }).catch(registrationError => {
+                    console.log('Error registro SW: ', registrationError);
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
